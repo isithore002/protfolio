@@ -1,44 +1,24 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Trophy } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 interface Project {
   title: string;
-  event: string;
-  badge: string;
-  problem: string;
-  solution: string;
-  stack: string[];
-  innovation: string;
+  description: string;
   link?: string;
 }
 
 const projects: Project[] = [
   {
     title: "Uniflex",
-    event: "ETH HackMoney 2026",
-    badge: "🏆 ENS Winner",
-    problem: "Fragmented identity across chains making DeFi interactions cumbersome.",
-    solution: "Unified ENS-powered identity layer enabling seamless multi-chain DeFi access.",
-    stack: ["Solidity", "ENS", "React", "Ethers.js", "Hardhat"],
-    innovation: "Cross-chain identity resolution with ENS subdomains for DeFi protocols.",
+    description: "ENS-powered unified DeFi identity layer — ETH HackMoney 2026 Winner.",
   },
   {
     title: "AutoFI Nexus",
-    event: "ETH Global 2025",
-    badge: "🚀 ETH Global",
-    problem: "Manual yield farming requires constant monitoring and high gas costs.",
-    solution: "Automated DeFi yield optimizer that rebalances across protocols in real-time.",
-    stack: ["Solidity", "Chainlink", "Next.js", "The Graph"],
-    innovation: "AI-driven yield prediction combined with gasless meta-transactions.",
+    description: "AI-driven automated DeFi yield optimizer — ETH Global 2025.",
   },
   {
     title: "Aegis Underwriter",
-    event: "Tether Hackathon",
-    badge: "⚡ Tether Hack",
-    problem: "Lack of transparent, decentralized insurance for stablecoin holders.",
-    solution: "On-chain underwriting protocol for USDT-backed parametric insurance.",
-    stack: ["Solidity", "Hedera", "USDT", "Node.js"],
-    innovation: "Parametric triggers using oracle data for instant stablecoin claim payouts.",
+    description: "USDT-backed parametric insurance protocol — Tether Hackathon Finalist.",
   },
 ];
 
@@ -60,10 +40,11 @@ export default function FeaturedProjects() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-16 text-center"
         >
-          <p className="text-primary font-mono text-sm mb-2 tracking-widest uppercase">Portfolio</p>
-          <h2 className="text-3xl md:text-5xl font-bold gradient-text">Featured Projects</h2>
+          <h2 className="text-3xl md:text-5xl font-bold">
+            Latest <span className="text-primary">Projects</span>
+          </h2>
         </motion.div>
 
         <motion.div
@@ -71,47 +52,20 @@ export default function FeaturedProjects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-8 md:grid-cols-3 max-w-5xl mx-auto"
         >
           {projects.map((p) => (
             <motion.div
               key={p.title}
               variants={item}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              className="glass-card rounded-xl p-6 flex flex-col gap-4 group hover:glow-primary transition-shadow duration-300"
+              whileHover={{ y: -6 }}
+              className="rounded-xl border border-border bg-card p-6 flex flex-col items-center text-center gap-4 hover:border-primary transition-colors group"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">
-                  {p.badge}
-                </span>
-                <Trophy size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
+              <h3 className="text-lg font-bold text-primary">{p.title}</h3>
+              <div className="w-full h-40 rounded-lg bg-muted/50 border border-border flex items-center justify-center text-muted-foreground text-sm">
+                Project Preview
               </div>
-
-              <h3 className="text-xl font-bold text-foreground">{p.title}</h3>
-              <p className="text-xs font-mono text-muted-foreground">{p.event}</p>
-
-              <div className="space-y-3 flex-1">
-                <div>
-                  <p className="text-xs uppercase text-primary/70 font-mono mb-1">Problem</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.problem}</p>
-                </div>
-                <div>
-                  <p className="text-xs uppercase text-primary/70 font-mono mb-1">Solution</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.solution}</p>
-                </div>
-                <div>
-                  <p className="text-xs uppercase text-primary/70 font-mono mb-1">Key Innovation</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.innovation}</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border/50">
-                {p.stack.map((s) => (
-                  <span key={s} className="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
             </motion.div>
           ))}
         </motion.div>
