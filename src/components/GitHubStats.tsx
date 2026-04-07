@@ -63,21 +63,7 @@ export default function GitHubStats() {
           ))}
         </div>
 
-        {/* Contribution graph embed */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card rounded-xl p-6 overflow-hidden"
-        >
-          <h3 className="text-sm font-mono text-muted-foreground mb-4">Contribution Activity</h3>
-          <img
-            src="https://ghchart.rshah.org/40c9a2/isithore002"
-            alt="GitHub Contribution Graph"
-            className="w-full rounded opacity-80 hover:opacity-100 transition-opacity"
-            loading="lazy"
-          />
-        </motion.div>
+        {/* Contribution graph removed */}
 
         {/* Languages */}
         {languages.length > 0 && (
