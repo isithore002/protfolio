@@ -54,7 +54,9 @@ export default function HeroSection() {
 
             {/* CTA */}
             <a
-              href="#"
+              href="https://drive.google.com/uc?export=download&id=1b3mvHZ6I20HoHiUo7TQCpCvGVnQnO6H6"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-primary-foreground bg-primary hover:brightness-110 transition-all glow-primary"
             >
               <FileDown size={16} />
@@ -73,7 +75,7 @@ export default function HeroSection() {
               <img
                 src={profilePhoto}
                 alt="Isithore S"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </motion.div>
