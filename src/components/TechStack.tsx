@@ -1,31 +1,51 @@
 import { motion } from "framer-motion";
+import {
+  Code2, FileCode, Braces, Server, Database, Globe,
+  GitBranch, Github, Terminal
+} from "lucide-react";
+
+interface Skill {
+  name: string;
+  icon: React.ReactNode;
+}
 
 interface Category {
   title: string;
-  items: string[];
-  icon: string;
+  skills: Skill[];
 }
 
 const categories: Category[] = [
   {
+    title: "Frontend",
+    skills: [
+      { name: "React", icon: <Code2 size={28} /> },
+      { name: "Next.js", icon: <FileCode size={28} /> },
+      { name: "TypeScript", icon: <Braces size={28} /> },
+    ],
+  },
+  {
     title: "Smart Contracts",
-    icon: "📜",
-    items: ["Solidity", "Hardhat", "Foundry", "OpenZeppelin", "Chainlink"],
+    skills: [
+      { name: "Solidity", icon: <FileCode size={28} /> },
+      { name: "Hardhat", icon: <Terminal size={28} /> },
+      { name: "Foundry", icon: <Server size={28} /> },
+    ],
   },
   {
     title: "Chains",
-    icon: "⛓️",
-    items: ["Ethereum", "Polkadot", "Hedera", "Polygon", "Arbitrum"],
+    skills: [
+      { name: "Ethereum", icon: <Globe size={28} /> },
+      { name: "Polkadot", icon: <Globe size={28} /> },
+      { name: "Hedera", icon: <Globe size={28} /> },
+    ],
   },
   {
-    title: "Frontend",
-    icon: "🖥️",
-    items: ["React", "Next.js", "TypeScript", "Ethers.js", "Wagmi"],
-  },
-  {
-    title: "Backend & Tools",
-    icon: "⚙️",
-    items: ["Node.js", "The Graph", "IPFS", "PostgreSQL", "Docker"],
+    title: "Tools",
+    skills: [
+      { name: "Git", icon: <GitBranch size={28} /> },
+      { name: "GitHub", icon: <Github size={28} /> },
+      { name: "Node.js", icon: <Server size={28} /> },
+    ],
   },
 ];
 
@@ -37,33 +57,33 @@ export default function TechStack() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-16 text-center"
         >
-          <p className="text-primary font-mono text-sm mb-2 tracking-widest uppercase">Technologies</p>
-          <h2 className="text-3xl md:text-5xl font-bold gradient-text">Tech Stack</h2>
+          <h2 className="text-3xl md:text-5xl font-bold">
+            My <span className="text-primary">Skills</span>
+          </h2>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat, i) => (
+        <div className="space-y-8 max-w-5xl mx-auto">
+          {categories.map((cat, ci) => (
             <motion.div
               key={cat.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="glass-card rounded-xl p-6 hover:glow-primary transition-shadow duration-300"
+              transition={{ delay: ci * 0.1 }}
             >
-              <div className="text-2xl mb-3">{cat.icon}</div>
-              <h3 className="font-bold text-foreground mb-4">{cat.title}</h3>
-              <div className="flex flex-wrap gap-2">
-                {cat.items.map((item) => (
-                  <span
-                    key={item}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-muted text-muted-foreground font-mono hover:text-primary hover:bg-primary/10 transition-colors cursor-default"
+              <p className="text-primary font-mono text-sm mb-3 tracking-widest">{cat.title}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {cat.skills.map((skill, si) => (
+                  <motion.div
+                    key={skill.name}
+                    whileHover={{ scale: 1.03, borderColor: "hsl(168 80% 50%)" }}
+                    className="flex flex-col items-center gap-3 py-6 rounded-xl border border-border bg-card hover:border-primary transition-colors cursor-default"
                   >
-                    {item}
-                  </span>
+                    <span className="text-primary">{skill.icon}</span>
+                    <span className="text-sm text-foreground font-medium">{skill.name}</span>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
