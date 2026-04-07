@@ -1,24 +1,29 @@
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import projectUniflex from "@/assets/project-uniflex.jpg";
+import projectAutofi from "@/assets/project-autofi.jpg";
+import projectAegis from "@/assets/project-aegis.jpg";
 
 interface Project {
   title: string;
   description: string;
-  link?: string;
+  image: string;
 }
 
 const projects: Project[] = [
   {
     title: "Uniflex",
     description: "ENS-powered unified DeFi identity layer — ETH HackMoney 2026 Winner.",
+    image: projectUniflex,
   },
   {
     title: "AutoFI Nexus",
     description: "AI-driven automated DeFi yield optimizer — ETH Global 2025.",
+    image: projectAutofi,
   },
   {
     title: "Aegis Underwriter",
     description: "USDT-backed parametric insurance protocol — Tether Hackathon Finalist.",
+    image: projectAegis,
   },
 ];
 
@@ -62,8 +67,15 @@ export default function FeaturedProjects() {
               className="rounded-xl border border-border bg-card p-6 flex flex-col items-center text-center gap-4 hover:border-primary transition-colors group"
             >
               <h3 className="text-lg font-bold text-primary">{p.title}</h3>
-              <div className="w-full h-40 rounded-lg bg-muted/50 border border-border flex items-center justify-center text-muted-foreground text-sm">
-                Project Preview
+              <div className="w-full h-40 rounded-lg overflow-hidden border border-border">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  width={640}
+                  height={512}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
             </motion.div>

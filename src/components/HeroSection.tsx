@@ -69,7 +69,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex-shrink-0"
           >
-            <div className="w-72 h-72 md:w-96 md:h-96 rounded-full border-[3px] border-primary overflow-hidden glow-primary">
+            <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-[3px] border-primary overflow-hidden glow-primary">
               <img
                 src={profilePhoto}
                 alt="Isithore S"
